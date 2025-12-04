@@ -1,0 +1,87 @@
+﻿@model ProductViewModel
+@{
+    ViewData["Title"] = "Ürün Ekle";
+}
+
+<h2>Yeni Ürün Ekle</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" enctype="multipart/form-data" id="productForm">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Ürün Başlığı *</label>
+                <input asp-for="Title" class="form-control" placeholder="Ürün başlığını girin" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Açıklama *</label>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Ürün açıklamasını girin"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label">Fiyat (TL) *</label>
+                <input asp-for="Price" class="form-control" type="number" step="0.01" min="0.01" placeholder="0.00" />
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">Kategori *</label>
+                <select asp-for="CategoryId" class="form-control" asp-items="@(new SelectList(Model.Categories, "Id", "Name"))">
+                    <option value="">-- Lütfen kategori seçin --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ImageFile" class="form-label">Ürün Resmi</label>
+                <input asp-for="ImageFile" class="form-control" type="file" accept="image/*" />
+                <span asp-validation-for="ImageFile" class="text-danger small"></span>
+                <div class="form-text">JPEG, PNG veya GIF formatında resim yükleyebilirsiniz (isteğe bağlı)</div>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-success">Ürünü Ekle</button>
+                <a asp-action="MyProducts" class="btn btn-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>İpucu</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>*</strong> işaretli alanlar zorunludur.</p>
+                <ul>
+                    <li>Ürün başlığı en az 3 karakter olmalıdır</li>
+                    <li>Açıklama en az 10 karakter olmalıdır</li>
+                    <li>Fiyat 0.01 TL'den büyük olmalıdır</li>
+                    <li>Bir kategori seçmelisiniz</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Form gönderilmeden önce konsola yazdır
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            console.log('Form submitting...');
+            const formData = new FormData(this);
+            for (let [key, value] of formData.entries()) {
+                console.log(key + ': ' + value);
+            }
+        });
+    </script>
+}

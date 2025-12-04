@@ -1,0 +1,51 @@
+﻿@using SecondHandTrade.Extensions
+@using SecondHandTrade.Models
+@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h1 class="display-4">İkinci El Ürünler</h1>
+        <p class="lead">En iyi ikinci el fırsatları burada!</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                @if (!string.IsNullOrEmpty(product.ImagePath))
+                {
+                    <img src="@product.ImagePath" class="card-img-top" alt="@product.Title" style="height: 200px; object-fit: cover;">
+                }
+                else
+                {
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <span class="text-muted">Resim Yok</span>
+                    </div>
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@product.Title</h5>
+                    <p class="card-text">@product.Description.Truncate(100)</p>
+                    <p class="card-text"><strong>Fiyat: </strong>@product.Price.ToString("C")</p>
+                    <p class="card-text"><small class="text-muted">Kategori: @product.Category.Name</small></p>
+                    <p class="card-text"><small class="text-muted">Satıcı: @product.User.FirstName @product.User.LastName</small></p>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Details", "Home", new { id = product.Id })" class="btn btn-primary">Detayları Gör</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        Henüz hiç ürün bulunmamaktadır.
+    </div>
+}

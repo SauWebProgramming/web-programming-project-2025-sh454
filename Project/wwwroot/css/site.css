@@ -1,0 +1,429 @@
+/* Premium Responsive Styling for SecondHandTrade */
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --light-bg: #f8f9fa;
+    --dark-bg: #2c3e50;
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+    line-height: 1.6;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Navigation */
+.bg-gradient-primary {
+    background: var(--gradient-primary) !important;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+    .navbar-brand:hover {
+        transform: scale(1.05);
+    }
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    margin: 0 0.125rem;
+    white-space: nowrap;
+}
+
+    .nav-link:hover {
+        background-color: rgba(255,255,255,0.1);
+        transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+        background-color: rgba(255,255,255,0.2);
+        font-weight: 600;
+    }
+
+/* Special Buttons */
+.btn-sell {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24) !important;
+    color: white !important;
+    border-radius: 25px !important;
+    padding: 0.5rem 1rem !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 0.125rem;
+}
+
+    .btn-sell:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(238, 90, 36, 0.4);
+    }
+
+.btn-login, .btn-register {
+    border-radius: 25px !important;
+    padding: 0.5rem 1rem !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin: 0.125rem;
+    white-space: nowrap;
+}
+
+.btn-login {
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+    .btn-login:hover {
+        background-color: rgba(255,255,255,0.1);
+        border-color: rgba(255,255,255,0.5);
+    }
+
+.btn-register {
+    background-color: rgba(255,255,255,0.2);
+    border: 2px solid transparent;
+}
+
+    .btn-register:hover {
+        background-color: rgba(255,255,255,0.3);
+    }
+
+/* User Avatar */
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.user-name {
+    font-weight: 500;
+}
+
+/* Main Content Area */
+main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.container-fluid {
+    max-width: 1400px;
+}
+
+/* Cards - Responsive */
+.card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    height: 100%;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+/* Product Grid - Responsive */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+}
+
+/* Forms - Responsive */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Footer */
+.footer {
+    background: var(--dark-bg) !important;
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    .nav-link {
+        padding: 0.75rem 1rem !important;
+        margin: 0.25rem 0;
+        text-align: center;
+    }
+
+    .btn-sell, .btn-login, .btn-register {
+        width: 100%;
+        margin: 0.25rem 0;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .card {
+        margin-bottom: 1rem;
+    }
+
+    .footer .row > div {
+        margin-bottom: 2rem;
+    }
+
+    .footer-links {
+        text-align: left !important;
+        margin-top: 1rem;
+    }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
+    .navbar-nav .nav-item {
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-link {
+        padding: 0.5rem 0.75rem !important;
+    }
+}
+
+@media (min-width: 993px) {
+    .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Mobile First Adjustments */
+@media (max-width: 768px) {
+    .navbar-collapse {
+        padding: 1rem 0;
+    }
+
+    .dropdown-menu {
+        border: none;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+    .container-fluid {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Height management for empty pages */
+.content-wrapper {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* No scroll when not needed */
+.no-scroll {
+    overflow: hidden;
+}
+
+/* Ensure footer stays at bottom */
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Custom utilities */
+.min-h-100 {
+    min-height: 100vh;
+}
+
+.h-auto {
+    height: auto !important;
+}
+
+/* Fix for mobile viewport */
+@viewport {
+    width: device-width;
+    zoom: 1.0;
+}
+
+@-ms-viewport {
+    width: device-width;
+}
+/* Modal Fixes */
+.modal {
+    z-index: 1060 !important; /* Bootstrap default'tan daha yüksek */
+    backdrop-filter: blur(2px);
+}
+
+.modal-backdrop {
+    z-index: 1050 !important;
+}
+
+/* Dropdown z-index fix */
+.dropdown-menu {
+    z-index: 1080 !important; /* Modal'lardan daha yüksek */
+}
+
+.navbar-nav .dropdown-menu {
+    z-index: 1090 !important; /* Navbar dropdown'ları için daha yüksek */
+}
+
+/* Modal içindeki dropdown'lar için */
+.modal .dropdown-menu {
+    z-index: 1070 !important;
+}
+
+/* Hover ve focus states için */
+.btn:focus, .btn:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Modal transition improvements */
+.modal.fade .modal-dialog {
+    transform: scale(0.95);
+    transition: transform 0.2s ease-out;
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1);
+}
+
+/* Dropdown hover improvements */
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+    transition: all 0.2s ease;
+}
+
+/* Button hover effects */
+.btn:hover {
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}
+
+/* Modal Blink Fix - Kesin Çözüm */
+.modal {
+    z-index: 1060 !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-backdrop {
+    z-index: 1050 !important;
+}
+
+/* Dropdown z-index düzenlemesi */
+.navbar-nav .dropdown-menu {
+    z-index: 1020 !important;
+}
+
+.dropdown-menu {
+    z-index: 1020 !important;
+}
+
+/* Modal içindeki elementler */
+.modal-content {
+    z-index: 1061 !important;
+    position: relative;
+}
+
+/* Button focus state düzeltmesi */
+.btn:focus,
+.btn:active:focus,
+.btn.active:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Modal açıkken body scroll engelleme */
+body.modal-open {
+    overflow: hidden;
+    padding-right: 0 !important;
+}
+
+/* Hover efekti kaldırma - blink sorunu için */
+.modal .btn:hover {
+    transform: none !important;
+}
+
+/* Dropdown item hover düzeltmesi */
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #f8f9fa;
+    transform: none !important;
+}

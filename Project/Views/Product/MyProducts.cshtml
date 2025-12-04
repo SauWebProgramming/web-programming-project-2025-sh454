@@ -1,0 +1,72 @@
+﻿@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@using SecondHandTrade.Extensions
+@using SecondHandTrade.Models
+@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Ürünlerim";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h2>Ürünlerim</h2>
+        <a href="@Url.Action("Create", "Product")" class="btn btn-success mb-3">Yeni Ürün Ekle</a>
+    </div>
+</div>
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    @if (!string.IsNullOrEmpty(product.ImagePath))
+                    {
+                        <img src="@product.ImagePath" class="card-img-top" alt="@product.Title" style="height: 200px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <span class="text-muted">Resim Yok</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Title</h5>
+                        <p class="card-text">@product.Description.Truncate(100)</p>
+                        <p class="card-text"><strong>Fiyat: </strong>@product.Price.ToString("C")</p>
+                        <p class="card-text"><small class="text-muted">Kategori: @product.Category.Name</small></p>
+                        <p class="card-text">
+                            <small class="@(product.IsActive ? "text-success" : "text-danger")">
+                                Durum: @(product.IsActive ? "Aktif" : "Pasif")
+                            </small>
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="btn-group w-100">
+                            <a href="@Url.Action("Edit", "Product", new { id = product.Id })" class="btn btn-warning">Düzenle</a>
+                            <form method="post" asp-action="Delete" asp-controller="Product" onsubmit="return confirm('Bu ürünü silmek istediğinizden emin misiniz?')">
+                                <input type="hidden" name="id" value="@product.Id" />
+                                <button type="submit" class="btn btn-danger">Sil</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info">
+                Henüz hiç ürün eklememişsiniz. <a href="@Url.Action("Create", "Product")" class="alert-link">İlk ürününüzü eklemek için tıklayın</a>.
+            </div>
+        </div>
+    }
+</div>

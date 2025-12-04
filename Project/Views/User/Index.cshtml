@@ -1,0 +1,195 @@
+﻿@model IEnumerable<ApplicationUser>
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    var userRoles = ViewBag.UserRoles as Dictionary<string, List<string>>;
+    var allRoles = ViewBag.AllRoles as List<string>;
+}
+
+<div class="container-fluid px-3 px-md-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="fas fa-users me-2"></i>Kullanıcı Yönetimi
+        </h2>
+        <div class="d-flex align-items-center">
+            <span class="badge bg-primary fs-6 me-3">
+                Toplam: @ViewBag.TotalUsers Kullanıcı
+            </span>
+        </div>
+    </div>
+
+    <!-- Filtreleme ve Arama -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="searchString" class="form-control"
+                           placeholder="İsim, soyisim veya email ara..." value="@ViewData["CurrentFilter"]">
+                </div>
+                <div class="col-md-4">
+                    <select name="roleFilter" class="form-control">
+                        <option value="">Tüm Roller</option>
+                        @foreach (var role in allRoles)
+                        {
+                            <option value="@role" selected="@(ViewData["RoleFilter"]?.ToString() == role)">@role</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search me-1"></i>Ara
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kullanıcı Listesi -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Kullanıcı</th>
+                                <th>İletişim</th>
+                                <th>Roller</th>
+                                <th>Kayıt Tarihi</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model)
+                            {
+                                var roles = userRoles[user.Id];
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="user-avatar bg-warning rounded-circle d-flex align-items-center justify-content-center me-3">
+                                                <i class="fas fa-user text-dark"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">@user.FirstName @user.LastName</div>
+                                                <small class="text-muted">@user.UserName</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="small">
+                                            <div><i class="fas fa-envelope me-1"></i>@user.Email</div>
+                                            @if (!string.IsNullOrEmpty(user.PhoneNumber))
+                                            {
+                                                <div><i class="fas fa-phone me-1"></i>@user.PhoneNumber</div>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            @foreach (var role in allRoles)
+                                            {
+                                                var isInRole = roles.Contains(role);
+                                                <form method="post" asp-action="ToggleRole" class="d-inline">
+                                                    <input type="hidden" name="userId" value="@user.Id" />
+                                                    <input type="hidden" name="roleName" value="@role" />
+                                                    <button type="submit" class="btn btn-sm @(isInRole ? "btn-success" : "btn-outline-secondary")">
+                                                        @role
+                                                        @if (isInRole)
+                                                        {
+                                                            <i class="fas fa-check ms-1"></i>
+                                                        }
+                                                    </button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">
+                                            
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-column gap-1">
+                                            @if (user.EmailConfirmed)
+                                            {
+                                                <span class="badge bg-success">
+                                                    <i class="fas fa-check-circle me-1"></i>Email Onaylı
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning">
+                                                    <i class="fas fa-exclamation-circle me-1"></i>Email Onaylanmamış
+                                                </span>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group-vertical btn-group-sm" role="group">
+                                            <!-- Detay Butonu -->
+                                            <a asp-action="UserDetails" asp-route-userId="@user.Id"
+                                               class="btn btn-info btn-sm">
+                                                <i class="fas fa-eye me-1"></i>Detay
+                                            </a>
+
+                                            <!-- Şifre Sıfırlama Butonu -->
+                                            <a asp-action="ResetPasswordForm" asp-route-userId="@user.Id"
+                                               class="btn btn-warning btn-sm">
+                                                <i class="fas fa-key me-1"></i>Şifre Sıfırla
+                                            </a>
+
+                                            <!-- Silme Butonu -->
+                                            @if (user.UserName != "admin@secondhand.com")
+                                            {
+                                                <form method="post" asp-action="DeleteUser"
+                                                      onsubmit="return confirm('@user.FirstName @user.LastName kullanıcısını silmek istediğinizden emin misiniz?')">
+                                                    <input type="hidden" name="userId" value="@user.Id" />
+                                                    <button type="submit" class="btn btn-danger btn-sm w-100 text-start">
+                                                        <i class="fas fa-trash me-1"></i>Sil
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-danger btn-sm w-100 text-start" disabled title="Ana admin silinemez">
+                                                    <i class="fas fa-trash me-1"></i>Sil
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Sayfalama -->
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <nav aria-label="Sayfalama">
+                        <ul class="pagination justify-content-center mt-4">
+                            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                    <a class="page-link"
+                                       href="@Url.Action("Index", new { searchString = ViewData["CurrentFilter"], roleFilter = ViewData["RoleFilter"], page = i, pageSize = ViewBag.PageSize })">
+                                        @i
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-users fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">Kullanıcı bulunamadı</h4>
+                    <p class="text-muted">Arama kriterlerinize uygun kullanıcı bulunamadı.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
