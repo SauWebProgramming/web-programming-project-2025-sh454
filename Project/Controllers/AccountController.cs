@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SecondHandTrade.Models;
 using SecondHandTrade.ViewModels;
@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace SecondHandTrade.Controllers
 {
+    /// <summary>
+    /// Kullanıcı kimlik doğrulama işlemlerini yöneten controller
+    /// </summary>
     public class AccountController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
