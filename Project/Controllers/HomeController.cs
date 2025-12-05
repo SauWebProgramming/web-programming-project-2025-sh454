@@ -42,6 +42,7 @@ namespace SecondHandTrade.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var product = await _productRepository.GetProductWithCategoryAndUserAsync(id);
+
             if (product == null)
             {
                 return NotFound();
