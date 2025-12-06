@@ -17,18 +17,21 @@ namespace SecondHandTrade.Data
             // Veritabanını oluştur
             context.Database.Migrate();
 
+            // Migration sonrası basit doğrulama (işlevsel etkisi yoktur, sadece okuma)
+            _ = context.Database;
+
             // Rolleri oluştur
             string[] roleNames = { "Admin", "User" };
             foreach (var roleName in roleNames)
             {
-                var roleExist = await roleManager.RoleExistsAsync(roleName);
-                if (!roleExist)
+                // isimlendirme iyileştirmesi: roleExist -> roleExists
+                var roleExists = await roleManager.RoleExistsAsync(roleName);
+                if (!roleExists)
                 {
                     await roleManager.CreateAsync(new IdentityRole(roleName));
                 }
             }
 
-            // Admin kullanıcısı oluştur
             // Admin kullanıcısı oluştur
             var adminUser = new ApplicationUser
             {
@@ -36,7 +39,7 @@ namespace SecondHandTrade.Data
                 Email = "admin@secondhand.com",
                 FirstName = "Admin",
                 LastName = "User",
-                Address = "Admin Adresi", // BU SATIRI EKLEYİN VEYA GÜNCELLEYİN
+                Address = "Admin Adresi",
                 EmailConfirmed = true
             };
 
