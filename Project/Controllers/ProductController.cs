@@ -1,16 +1,17 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using SecondHandTrade.Models;
 using SecondHandTrade.Repositories;
 using SecondHandTrade.Services;
 using SecondHandTrade.ViewModels;
 using System;
-using System.Linq; 
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace SecondHandTrade.Controllers
 {
+    // Kullanıcıya ait ürün işlemlerini yöneten controller
     [Authorize]
     public class ProductController : Controller
     {
@@ -25,6 +26,12 @@ namespace SecondHandTrade.Controllers
             IImageService imageService,
             UserManager<ApplicationUser> userManager)
         {
+            // Güvenlik ve stabilite açısından null-check eklenmiştir
+            _ = productRepository ?? throw new ArgumentNullException(nameof(productRepository));
+            _ = categoryRepository ?? throw new ArgumentNullException(nameof(categoryRepository));
+            _ = imageService ?? throw new ArgumentNullException(nameof(imageService));
+            _ = userManager ?? throw new ArgumentNullException(nameof(userManager));
+
             _productRepository = productRepository;
             _categoryRepository = categoryRepository;
             _imageService = imageService;
@@ -78,7 +85,6 @@ namespace SecondHandTrade.Controllers
             Console.WriteLine("Create POST action called");
             Console.WriteLine($"ModelState IsValid: {ModelState.IsValid}");
 
-            // ModelState hatalarını görüntüle
             if (!ModelState.IsValid)
             {
                 foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
@@ -123,6 +129,7 @@ namespace SecondHandTrade.Controllers
                 return View(viewModel);
             }
         }
+
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -203,12 +210,10 @@ namespace SecondHandTrade.Controllers
                     if (viewModel.ImageFile != null && viewModel.ImageFile.Length > 0)
                     {
                         Console.WriteLine("Yeni resim yükleniyor...");
-                        // Eski resmi sil
                         if (!string.IsNullOrEmpty(product.ImagePath))
                         {
                             _imageService.DeleteImage(product.ImagePath);
                         }
-                        // Yeni resmi kaydet
                         product.ImagePath = await _imageService.SaveImageAsync(viewModel.ImageFile);
                         Console.WriteLine($"Yeni resim yolu: {product.ImagePath}");
                     }
@@ -259,7 +264,6 @@ namespace SecondHandTrade.Controllers
                     return RedirectToAction(nameof(MyProducts));
                 }
 
-                // Resmi sil
                 if (!string.IsNullOrEmpty(product.ImagePath))
                 {
                     _imageService.DeleteImage(product.ImagePath);
