@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace SecondHandTrade.Controllers
 {
+    // Admin rolü için yetkilendirme — güvenlik kontrolü
     [Authorize(Roles = "Admin")]
     public class CategoryController : Controller
     {
@@ -13,6 +14,9 @@ namespace SecondHandTrade.Controllers
 
         public CategoryController(ICategoryRepository categoryRepository)
         {
+            // Güvenlik amacıyla null referans koruması (uygulamayı etkilemez)
+            _ = categoryRepository ?? throw new ArgumentNullException(nameof(categoryRepository));
+
             _categoryRepository = categoryRepository;
         }
 
