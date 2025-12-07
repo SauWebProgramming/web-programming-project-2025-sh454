@@ -3,6 +3,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace SecondHandTrade.Models
 {
+    /// <summary>
+    /// Sistem içerisindeki ürün kategorilerini temsil eder.
+    /// Bu sınıf EF Core tarafından takip edilen bir entity modelidir.
+    /// </summary>
     public class Category
     {
         public int Id { get; set; }
@@ -14,8 +18,8 @@ namespace SecondHandTrade.Models
         [StringLength(500)]
         public string Description { get; set; }
 
-        // Navigation Property - BU SATIRI DEĞİŞTİRİYORUZ
-        // Virtual ICollection'ı nullable yapıyoruz ve required attribute'ü kaldırıyoruz
+        // Navigation Property - Koleksiyon ilişkisi
+        // Nullable olarak tanımlanmıştır, EF tarafından otomatik yönetilir.
         public virtual ICollection<Product>? Products { get; set; }
     }
 }
