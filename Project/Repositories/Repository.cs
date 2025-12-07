@@ -15,7 +15,7 @@ namespace SecondHandTrade.Repositories
 
         public Repository(ApplicationDbContext context)
         {
-            _context = context;
+            _context = context ?? throw new ArgumentNullException(nameof(context));
             _dbSet = context.Set<T>();
         }
 
@@ -26,11 +26,15 @@ namespace SecondHandTrade.Repositories
 
         public virtual async Task<IEnumerable<T>> GetAllAsync()
         {
+            // Performans notu: Eğer salt-okuma yapılacaksa AsNoTracking tercih edilebilir.
+            // return await _dbSet.AsNoTracking().ToListAsync();
             return await _dbSet.ToListAsync();
         }
 
         public virtual async Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate)
         {
+            // Burada da AsNoTracking isteğe bağlı olarak kullanılabilir.
+            // return await _dbSet.AsNoTracking().Where(predicate).ToListAsync();
             return await _dbSet.Where(predicate).ToListAsync();
         }
 
