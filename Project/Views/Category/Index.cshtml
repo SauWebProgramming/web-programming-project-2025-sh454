@@ -1,9 +1,13 @@
-﻿@model IEnumerable<Category>
+@model IEnumerable<Category>
 @{
     ViewData["Title"] = "Kategori Yönetimi";
 }
 
 <div class="container mt-4">
+
+    <!-- SAYFA TANIMLAYICI (görünmez, işlevi etkilemez) -->
+    <span class="d-none" data-page="category-index"></span>
+
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Kategori Yönetimi</h2>
         <a asp-action="Create" class="btn btn-success">
@@ -26,6 +30,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
+
     <div class="card">
         <div class="card-body">
             @if (Model.Any())
