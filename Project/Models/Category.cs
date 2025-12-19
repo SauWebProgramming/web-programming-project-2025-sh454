@@ -9,6 +9,7 @@ namespace SecondHandTrade.Models
     /// </summary>
     public class Category
     {
+        // codefirst yaklaşımları
         public int Id { get; set; }
 
         [Required]
