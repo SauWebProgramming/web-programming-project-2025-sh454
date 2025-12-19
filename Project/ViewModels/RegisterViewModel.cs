@@ -4,6 +4,7 @@ namespace SecondHandTrade.ViewModels
 {
     public class RegisterViewModel
     {
+        // Sistemde kayıt olabilmek için gerekli kısaltmalar ve doldurulması zorunlu olan alanlar
         [Required(ErrorMessage = "Ad alanı zorunludur.")]
         [StringLength(100, ErrorMessage = "Ad en fazla 100 karakter olabilir.")]
         [Display(Name = "Ad")]
