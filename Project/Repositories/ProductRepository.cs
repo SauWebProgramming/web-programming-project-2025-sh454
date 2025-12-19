@@ -12,7 +12,7 @@ namespace SecondHandTrade.Repositories
         public ProductRepository(ApplicationDbContext context) : base(context)
         {
         }
-
+        // Özgün Repositories
         public async Task<IEnumerable<Product>> GetProductsWithCategoryAndUserAsync()
         {
             return await _context.Products
