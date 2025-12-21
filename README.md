@@ -9,6 +9,7 @@ Bu proje, **ASP.NET Core 8 MVC** platformunda, yüksek mimari kalitede, tüm zor
 ## 👨‍💻 Projenin Geliştiricisi
 
 **Shahryar Hayati**
+**B231200563**
 
 ---
 
@@ -74,40 +75,39 @@ Projenin akademik kalitesini ve işlevselliğini artıran ek geliştirmeler:
 
 ## 🔑 VARSAYILAN GİRİŞ BİLGİLERİ
 
-Projeyi test etmek için kullanılabilecek otomatik oluşturulmuş yönetici hesabı:
+Projeyi test etmek için kullanılabilecek otomatik oluşturulmuş hesaplar:
 
-| Rol | E-posta | Şifre |
-| :--- | :--- | :--- |
-| **Admin** | `admin@secondhand.com` | **Admin123!** |
+| Rol | Ad Soyad | E-posta | Şifre |
+| :--- | :--- | :--- | :--- |
+| **Admin** | - | `admin@secondhand.com` | **Admin123!** |
+| **Kullanıcı** | Shahryar Hayati | `shahryar.hayati@gmail.com` | **Shahryar123** |
 
-*Not: Normal kullanıcılar kendileri kayıt olarak oluşturulabilir.*
+> [!TIP]
+> **Not:** Shahryar Hayati hesabı kullanıcı rolüyle tanımlıdır. Diğer kullanıcılar kayıt formunu kullanarak kendi hesaplarını oluşturabilirler.
 
 ---
 
-## ⚙️ PROJEYİ ÇALIŞTIRMA TALİMATLARI
+# ⚙️ Projeyi Çalıştırma
 
-Projeyi çalıştırmadan önce **MS SQL Server LocalDB** kurulu olmalıdır.
+Bu proje ASP.NET Core MVC kullanılarak geliştirilmiştir ve veritabanı işlemleri için Entity Framework Core (Code-First) yaklaşımı kullanılmaktadır.
+Projeyi çalıştırmadan önce bilgisayarınızda MS SQL Server LocalDB kurulu olmalıdır.
 
-### 1. Veritabanı Kurulumu ve Güncellemesi
+## 🧩 Gerekli Ortam
+Projeyi sorunsuz bir şekilde çalıştırabilmek için aşağıdaki bileşenlerin sistemde kurulu olması gerekmektedir:
 
-Projenin kök dizininde (yani `.csproj` dosyasının olduğu yerde) terminali açın ve aşağıdaki komutları sırasıyla çalıştırın. Bu komutlar, projenin **Code-First** gereksinimini yerine getirir ve **Admin hesabını** ile **kategorileri** otomatik oluşturur.
+* Windows 10 / 11
+* Visual Studio 2022
+* .NET 7 veya .NET 8
+* MS SQL Server LocalDB
+
+---
+
+## ▶️ Projenin Çalıştırılması
+Projeyi çalıştırmak için, proje klasöründe (yani `.csproj` dosyasının bulunduğu dizinde) bir terminal açarak aşağıdaki komutları sırasıyla çalıştırmanız yeterlidir:
 
 ```bash
-# Identity sayfalarını ekler (Scaffolding)
-dotnet aspnet-codegenerator identity -dc IkinciElSatisPlatformu.Data.ApplicationDbContext --files "..." 
-
-# Veritabanını oluşturur ve günceller (Tüm Seed Data'ları içerir)
+# Veritabanını oluşturur ve günceller (Tüm Migration ve Seed Data'ları içerir)
 dotnet ef database update
 
+# Uygulamayı çalıştırır
 dotnet run
-
-### 2. Veritabanı Kurulumu ve Güncellemesi (Migrations)
-
-Projenin kök dizininde (yani `.csproj` dosyasının olduğu yerde) terminali açın ve aşağıdaki komutları sırasıyla çalıştırın. Bu komutlar, projenizin tüm tablolarını, ilişkilerini, **Admin hesabını** ve **hazır kategorileri** oluşturacaktır.
-
-```bash
-# Eğer Identity Scaffolding yapılmadıysa
-dotnet aspnet-codegenerator identity -dc IkinciElSatisPlatformu.Data.ApplicationDbContext --files "..." 
-
-# Veritabanını oluşturur ve günceller (Tüm Seed Data'ları içerir)
-dotnet ef database update
