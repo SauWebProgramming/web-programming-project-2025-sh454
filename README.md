@@ -45,8 +45,11 @@ Proje, **Temiz Kod (Clean Code)** prensiplerine uygun olarak katmanlı mimari il
 (Sadece **Admin** rolüne sahip kullanıcılar bu işlevlere erişebilir.)
 
 * **Kategori Yönetimi:** Kategori **CRUD** (Ekle/Düzenle/Sil/Listele) işlemleri.
-* **Ürün Yönetimi:** **Tüm** ürünleri görüntüleme, değiştirme ve silme imkânı.
-* **Kullanıcı Yönetimi:** **Tüm** kullanıcıları görüntüleme, bilgilerini değiştirme, silme ve onlara farklı **roller verme** imkânı.
+* **Ürün Yönetimi:** Sistemdeki **tüm** ürünleri denetleme, onaylama veya silme imkânı.
+* **Kullanıcı Yönetimi:** Kullanıcı listesini görüntüleme, hatalı hesapları silme veya askıya alma.
+* **Rol Atama:** Kullanıcılara **Admin** veya **User** yetkisi tanımlama.
+* **Şifre Sıfırlama:** Şifresini unutan veya erişim sorunu yaşayan kullanıcılar için manuel şifre sıfırlama desteği.
+* **İstatistik Paneli:** Toplam kullanıcı, kategori ve ürün sayılarını içeren basit özet ekranı.
 
 ---
 
